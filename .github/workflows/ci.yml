@@ -106,3 +106,10 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug --console=plain
+      - name: Upload Quest APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: RinCast-Quest
+          path: headset/app/build/outputs/apk/**/*.apk
+          if-no-files-found: error
+          
